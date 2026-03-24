@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>{{ title }} - Project 1</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='project.css') }}">
+
+</head>
+<body>
+    <h1>Hello, {{ username }}, welcome to project 1!</h1>
+    <h1>Workout Tracker</h1>
+    <form action = "/add" method ="POST">
+        Excerise: <input type="text" name="name">
+        Weight: <input type="number" name="weight">
+        Reps: <input type="number" name="reps">
+        Date: <input type="number text" name="date">
+        
+        <button type="submit">add</button>
+    </form>
+    <h2>My workouts:</h2>
+    <ul>
+        {% for w in workouts %}
+            <li>
+                {{ w.name}} - {{ w.weight}} and {{ w.reps }} reps on {{ w.date }}
+                <form action="/delete" method ="POST" style="display:inline;">
+                    <input type="hidden" name="index" value="{{ loop.index0 }}">
+                    <button type="submit">delete</button>
+
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+    <hr>
+</body>
+<footer>
+<div>project-1: <a href="/">Return to Home</a></div>
+</footer>
+</html>
