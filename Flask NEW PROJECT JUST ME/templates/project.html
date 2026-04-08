@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>{{ title }} - Project 1</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='project.css') }}">
+    
+</head>
+<body>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert - {{ category }}" style="padding: 10px;
+                background-color: #d4edda; border: 1px solid #c3e6cb; margin-bottom:20px;">
+                {{ message }}
+            
+            
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+    <h1>Hello, {{ username }}, welcome to project 1!</h1>
+    <h1>Workout Tracker</h1>
+    <form action = "/add" method ="POST">
+        Excerise: <input type="text" name="name">
+        Weight: <input type="number" name="weight">
+        Reps: <input type="number" name="reps">
+        Date: <input type="date" name="date">
+        
+        <button type="submit">add</button>
+    </form>
+    <h2>My workouts:</h2>
+    <ul>
+        {% for w in workouts %}
+            <li>
+                {{ w.name}} - {{ w.weight}} and {{ w.reps }} reps on {{ w.date }}
+                <form action="/delete" method="POST" style="display:inline;">
+                    <input type="hidden" name="table" value="workouts">
+                    <input type="hidden" name="index" value="{{ loop.index0 }}">
+                    <button type="submit">delete</button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+    <hr>
+    <h1>Pr Tracker</h1>
+    <form action="/add2" method="post">
+        Exercise: <input type="text" name="name">
+        Weight: <input type="number" name="weight">
+        Reps: <input type="number" name="reps">
+        Date: <input type="date" name="date">
+        <button type="submit">add</button>
+
+    </form>
+    <h2>My Goals</h2>
+    <ul>
+        {% for goal in goals %}
+            <li>
+                {{ goal.name }} - {{ goal.weight }} and {{ goal.reps }} reps by {{ goal.date }}
+                <form action="/delete" method="POST" style="display:inline">
+                    <input type="hidden" name="table" value="goals">
+                    <input type="hidden" name="index" value="{{ loop.index0 }}">
+                    <button type="submit">delete</button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+
+
+<body2>
+    <h1></h1>
+</body2>
+<footer>
+<div>project-1: <a class="home-link" href="/">Return to Home</a></div>
+</footer>
+</html>

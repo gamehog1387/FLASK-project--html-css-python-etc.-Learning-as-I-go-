@@ -1,0 +1,19 @@
+header {
+    
+    color: black;
+    font-family:'Times New Roman', Times, serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    
+}
+
+body{
+    text-align: center;
+    background-color: lightgrey;
+    background-image: url("PR7YyW.webp");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center 700px;
+}
+

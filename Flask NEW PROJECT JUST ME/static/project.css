@@ -1,0 +1,25 @@
+
+
+body {
+    font-family: Arial;
+    background-image: url("beautiful-waterfall-flowers-water-nature-waterfall-hd-wallpaper-ai-generated-free-photo.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    
+}
+
+button {
+    color: lightblue;
+    background-color: rgb(14, 6, 138);
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+.home-link{
+    color: white;
+}
